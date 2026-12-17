@@ -1,0 +1,16 @@
+{
+  "name": "元气联盟 · 浦江危机",
+  "short_name": "元气联盟",
+  "description": "指挥三名守护者，在黄浦江畔闯过六道防线。",
+  "lang": "zh-CN",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#080d1b",
+  "theme_color": "#080d1b",
+  "icons": [
+    {"src": "art/icon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "art/icon-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}

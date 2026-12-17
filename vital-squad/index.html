@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+ <meta name="theme-color" content="#080d1b">
+ <meta name="description" content="守住浦江的六道防线。在慢病管理、康复训练和饮食管理的实战中，指挥三名英雄发动合击。">
+ <title>元气联盟 · 浦江危机</title>
+ <meta name="apple-mobile-web-app-capable" content="yes">
+ <meta name="apple-mobile-web-app-title" content="元气联盟">
+ <link rel="apple-touch-icon" sizes="180x180" href="art/icon-180.png">
+ <link rel="manifest" href="app.webmanifest">
+ <link rel="icon" href="emblem.svg" type="image/svg+xml">
+ <link rel="preload" as="image" href="art/bund.webp">
+ <link rel="preload" as="image" href="art/team.webp">
+ <link rel="preload" as="image" href="art/beast0.webp">
+ <link rel="stylesheet" href="style.css">
+</head>
+<body>
+ <main id="game" aria-label="元气联盟 · 浦江危机">
+  <div id="arena">
+   <div id="sky"></div><div class="air"></div>
+   <div class="fighter enemy" id="enemy"><div class="aurora"></div><div class="beast" id="beast"><img id="monster" draggable="false" alt="" src="art/beast0.webp"></div></div>
+   <div class="fighter party" id="party"><img draggable="false" alt="焰拳、蓝盾和青芽三位英雄站在外滩，准备迎战" src="art/team.webp"></div>
+   <canvas id="fx" aria-hidden="true"></canvas>
+   <div id="digits" aria-hidden="true"></div>
+  </div>
+  <header>
+   <div class="topbar">
+    <div class="logo"><img src="emblem.svg" alt=""><h1>元气<span>联盟</span></h1></div>
+    <button type="button" id="stage" class="stage" data-act="map" aria-label="关卡地图"></button>
+    <nav>
+     <button type="button" class="tool book" data-act="book" aria-label="知识图鉴"><i data-i="book"></i><span>图鉴</span></button>
+     <button type="button" class="tool" id="sound" data-act="audio" aria-label="切换音效"></button>
+     <button type="button" class="tool" data-act="settings" aria-label="设置和玩法"><i data-i="gear"></i></button>
+    </nav>
+   </div>
+   <div class="hud">
+    <div class="side mine">
+     <div class="crest"><i data-i="heart"></i></div>
+     <div class="gauge">
+      <div class="hptext"><b>元气小队</b><span class="numbers"><strong id="hp">100</strong> / <span id="cap">100</span></span></div>
+      <div class="bar"><div class="track"><div id="health" class="fill"></div></div></div>
+     </div>
+    </div>
+    <div class="versus" aria-hidden="true"><b>V</b><b>S</b></div>
+    <div class="side theirs">
+     <div class="crest"><i data-i="skull"></i></div>
+     <div class="gauge">
+      <div class="hptext"><b id="foe"></b><span class="numbers"><strong id="bhp"></strong> / <span id="bcap"></span></span></div>
+      <div class="bar"><div class="track"><div id="bhealth" class="fill"></div></div></div>
+     </div>
+    </div>
+   </div>
+   <div class="cues"><div id="buffs"></div><button type="button" class="intent" data-act="forecast" id="intent"></button></div>
+  </header>
+  <section class="dock" aria-label="出战技能">
+   <div class="controls">
+    <div class="order">
+     <span class="round">回合 <b id="turn">01</b></span>
+     <span id="hint" role="status" aria-live="polite">选一张技能卡，答对蓄能</span>
+     <button type="button" aria-label="玩法说明" data-act="help" class="help"><i data-i="help"></i></button>
+     <span class="combo" id="chain"></span>
+    </div>
+    <div class="hand" id="hand"></div>
+   </div>
+  </section>
+  <div id="banners" aria-hidden="true"></div>
+ </main>
+ <dialog id="popup" aria-labelledby="heading"><div id="inside"></div></dialog>
+ <div id="toast" aria-live="polite" role="status"></div>
+ <script src="intel.js"></script>
+ <script src="engine.js"></script>
+ <script src="offline.js"></script>
+ <script src="game.js"></script>
+</body>
+</html>
